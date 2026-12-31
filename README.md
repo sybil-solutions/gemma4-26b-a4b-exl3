@@ -20,7 +20,7 @@ Standalone **zero-PyTorch**, dual-backend (`--backend cuda` native Linux/WSL2 NV
 | Component | Precision / Format | VRAM |
 |---|---|---:|
 | Target Text Weights (`gemma-4-26B-A4B-it` EXL3 3.50bpw) | 7b Attn, 5b Shared MLP, 3.5b 128E MoE, K=6 Embed, 6b LM-Head | 12.515 GiB |
-| Official DFlash-2 Drafter (`gemma-4-26b-a4b-it-dflash-exl3`) | 5L (4× SWA-2048 + 1× Full), 3.0bpw `mul1` | 0.151 GiB |
+| Official DFlash-2 Drafter (`oneiron-dev/gemma-4-26B-A4B-it-DFlash2-EXL3`) | 5L (4× SWA-2048 + 1× Full), 3.0bpw `mul1` | 0.151 GiB |
 | 25× SWA KV Cache (window 1024, spec-safe 2048 ring) | FP16 (`NKV=8, HD=256`) | 0.391 GiB |
 | 5× Full Global KV Cache (262,144 tokens, Single-Tensor `K=V`) | Q8_0 (4×128-dim blocks, `NKV=2, HD=512`) | 1.270 GiB |
 | DFlash-2 Context KV Ring (4× 2048 + 1× 4096) | FP16 (`NKV=8, HD=128`) | 0.047 GiB |
@@ -60,7 +60,7 @@ Download the EXL3 3.50bpw target checkpoint and official 3.0bpw DFlash-2 EXL3 dr
 huggingface-cli download superbolt-labs/gemma-4-26B-A4B-it-EXL3 --revision 3.50bpw \
   --local-dir ~/models/gemma-4-26b-a4b-it-exl3-3.50bpw
 
-huggingface-cli download oneiron-dev/gemma-4-26b-a4b-it-dflash-exl3 \
+huggingface-cli download oneiron-dev/gemma-4-26B-A4B-it-DFlash2-EXL3 \
   --local-dir ~/models/gemma-4-26b-a4b-it-dflash2-exl3
 ```
 
